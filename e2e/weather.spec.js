@@ -43,7 +43,12 @@ test('shows weather for a selected city and recalls recent cities', async ({ pag
   await page.getByRole('button', { name: 'Choose a Recent City' }).click()
   await page.getByRole('button', { name: 'London' }).click()
   await expect(page.getByText(/The current weather in London is 61/)).toBeVisible()
-  await expect(page.getByRole('textbox', { name: 'Search for a city' })).toHaveValue('London')
+  const search = page.getByRole('textbox', { name: 'Search for a city' })
+  await expect(search).toHaveValue('London')
+  await search.fill('Par')
+  await page.getByRole('button', { name: 'Choose a Recent City' }).click()
+  await page.getByRole('button', { name: 'London' }).click()
+  await expect(search).toHaveValue('London')
 })
 
 test('reports a city not found by the weather service', async ({ page }) => {
