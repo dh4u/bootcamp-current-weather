@@ -23,18 +23,12 @@ class Weather extends React.Component{
     }
 
     handlePlaceSelect(event){
-        //console.log("handlePlaceSelect");
-        //console.log(event.target.innerHTML);
-        //console.log(event);
-        
-        // set state
-        this.setState({
-            city: event.target.innerHTML
-            ,query: event.target.innerHTML
-            ,
-        });
+        const city = event.currentTarget.textContent.trim()
+        // A repeated selection leaves query unchanged, so sync the input explicitly.
+        if (this.searchRef.current) this.searchRef.current.value = city
+        this.setState({ city, query: city })
     }
-    
+
     handlePlaceTextInput(){
         // extract city from address object
         let addressObject = this.autocomplete.getPlace();

@@ -19,7 +19,7 @@ I have the code hosted for demo at Heroku. It may be a little slow to spin up bu
 
 ## Running the Code Locally
 
-[Clone / Download](https://github.com/dh4u/bootcamp-react-resume.git) the project to your computer.
+[Clone / Download](https://github.com/dh4u/bootcamp-current-weather.git) the project to your computer.
 
 ### Get API Keys
 
@@ -34,9 +34,9 @@ Open command prompt / terminal for the project folder and then you can run:
 
 This will install the node dependencies.
 
-#### `npm start`
+#### `npm run dev`
 
-Runs the app in the development mode.<br>
+Runs the Vite development server.<br>
 Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
 <br>
 <br>
@@ -45,3 +45,14 @@ Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
 ###### This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
 ###### Autosuggest functionality was based on this [using Google Maps autosuggest](https://medium.com/@hamza.qaisrani.hq/using-the-google-maps-places-autocomplete-javascript-api-in-a-react-project-5742bab4abc9) tutorial.
+
+### Production
+
+Run `npm run build` followed by `npm start`. The production server binds to
+`0.0.0.0` and honors `PORT`, defaulting to 3000. Set the API keys at build time.
+
+## Browser tests
+
+Use Node 22 and run `npm ci`, then `npx playwright install chromium` and `npm run test:e2e`.
+The tests build the production app and mock Google Maps and OpenWeather responses.
+Set `PLAYWRIGHT_CHROME_PATH` to use an existing Chrome executable.
