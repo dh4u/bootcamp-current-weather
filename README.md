@@ -45,3 +45,9 @@ Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
 ###### This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
 ###### Autosuggest functionality was based on this [using Google Maps autosuggest](https://medium.com/@hamza.qaisrani.hq/using-the-google-maps-places-autocomplete-javascript-api-in-a-react-project-5742bab4abc9) tutorial.
+
+## Browser tests
+
+Use Node 22 and run `npm ci`, then `npx playwright install chromium` and `npm run test:e2e`.
+The tests build the production app and mock Google Maps and OpenWeather responses.
+Set `PLAYWRIGHT_CHROME_PATH` to use an existing Chrome executable.
