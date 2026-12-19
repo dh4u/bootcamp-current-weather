@@ -10,10 +10,11 @@ export default defineConfig({
       : {}
   },
   webServer: {
-    command: 'npm run build && npm run preview -- --host 127.0.0.1 --port 4173 --strictPort',
+    command: 'npm run build && npm start',
     url: 'http://127.0.0.1:4173',
     reuseExistingServer: false,
     env: {
+      PORT: '4173',
       REACT_APP_GOOGLE_MAPS_API_KEY: 'browser-test-key',
       REACT_APP_OPEN_WEATHER_API_KEY: 'browser-test-key'
     }

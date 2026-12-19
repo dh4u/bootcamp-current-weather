@@ -5,7 +5,7 @@ async function mockMaps(page) {
     contentType: 'application/javascript',
     body: `
       window.google = { maps: { places: { Autocomplete: class {
-        constructor() { window.mockAutocomplete = this }
+        constructor(input) { this.input = input; window.mockAutocomplete = this }
         addListener(event, callback) { this.callback = callback }
         getPlace() { return this.place }
         select(city) {
@@ -19,7 +19,14 @@ async function mockMaps(page) {
 
 async function selectCity(page, city) {
   await page.waitForFunction(() => Boolean(window.mockAutocomplete))
-  await page.evaluate(name => window.mockAutocomplete.select(name), city)
+  const input = page.getByRole('textbox', { name: 'Search for a city' })
+  await input.fill(city)
+  await page.evaluate(name => {
+    if (window.mockAutocomplete.input !== document.getElementById('autocomplete')) {
+      throw new Error('Autocomplete lost its input')
+    }
+    window.mockAutocomplete.select(name)
+  }, city)
 }
 
 test('shows weather for a selected city and recalls recent cities', async ({ page }) => {
@@ -36,6 +43,7 @@ test('shows weather for a selected city and recalls recent cities', async ({ pag
   await page.getByRole('button', { name: 'Choose a Recent City' }).click()
   await page.getByRole('button', { name: 'London' }).click()
   await expect(page.getByText(/The current weather in London is 61/)).toBeVisible()
+  await expect(page.getByRole('textbox', { name: 'Search for a city' })).toHaveValue('London')
 })
 
 test('reports a city not found by the weather service', async ({ page }) => {
